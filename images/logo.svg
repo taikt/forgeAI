@@ -1,0 +1,65 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A0A00"/>
+      <stop offset="100%" stop-color="#2D1500"/>
+    </linearGradient>
+    <linearGradient id="anvilGrad" x1="30" y1="40" x2="98" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B7355"/>
+      <stop offset="50%" stop-color="#6B5B45"/>
+      <stop offset="100%" stop-color="#4A3C2A"/>
+    </linearGradient>
+    <linearGradient id="hammerGrad" x1="50" y1="20" x2="110" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C0C0C0"/>
+      <stop offset="100%" stop-color="#707070"/>
+    </linearGradient>
+    <radialGradient id="sparkGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD700" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#FF8C00" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FF4500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="128" height="128" rx="22" fill="url(#bgGrad)"/>
+
+  <!-- Fire glow at base -->
+  <ellipse cx="64" cy="95" rx="40" ry="12" fill="url(#sparkGrad)" opacity="0.3"/>
+
+  <!-- Anvil body -->
+  <path d="M34 72 L34 88 L94 88 L94 72 L78 72 L78 62 L50 62 L50 72 Z" fill="url(#anvilGrad)" stroke="#9B8B75" stroke-width="1.5"/>
+  <path d="M34 72 L50 62 L78 62 L94 72 Z" fill="#A09080" stroke="#9B8B75" stroke-width="1.5"/>
+  <path d="M34 72 L22 78 L22 82 L34 88 Z" fill="url(#anvilGrad)" stroke="#9B8B75" stroke-width="1.5"/>
+
+  <!-- Hammer handle -->
+  <rect x="80" y="24" width="8" height="40" rx="3" fill="#8B6914" stroke="#6B4F10" stroke-width="1" transform="rotate(15, 84, 44)"/>
+  <!-- Hammer head -->
+  <rect x="74" y="18" width="28" height="14" rx="3" fill="url(#hammerGrad)" stroke="#606060" stroke-width="1.5" transform="rotate(15, 88, 25)"/>
+
+  <!-- Forge fire (stylized flames at bottom) -->
+  <path d="M50 88 Q56 78 62 88 Q68 76 74 88 Q80 80 86 88" fill="none" stroke="#FF4500" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 92 Q52 84 58 92 Q64 82 70 92" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Sparks flying -->
+  <circle cx="28" cy="70" r="2.5" fill="#FFD700" opacity="0.9">
+    <animate attributeName="opacity" values="0.9;0.2;0.9" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="62" cy="54" r="2" fill="#FFA500" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;0.1;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="102" cy="46" r="1.8" fill="#FFD700" opacity="0.7">
+    <animate attributeName="opacity" values="0.7;0.15;0.7" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="52" cy="44" r="1.5" fill="#FF8C00" opacity="0.6">
+    <animate attributeName="opacity" values="0.6;0.1;0.6" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Letter F integrated into the forge theme -->
+  <path d="M48 36 L48 88" stroke="#FF8C00" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 36 L82 36" stroke="#FF8C00" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 58 L72 58" stroke="#FF8C00" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- AI dot accent -->
+  <circle cx="100" cy="104" r="5" fill="#FF6B35" opacity="0.4"/>
+  <circle cx="100" cy="104" r="3" fill="#FFD700" opacity="0.6"/>
+</svg>

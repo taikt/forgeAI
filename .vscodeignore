@@ -1,0 +1,14 @@
+# Hide source code from marketplace package
+src/**
+test/**
+design/**
+doc/**
+images/*.svg
+tsconfig.json
+commit.sh
+.env_example
+.gitignore
+.git/**
+.gitattributes
+node_modules/**
+.vscode/**

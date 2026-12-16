@@ -1,0 +1,265 @@
+{
+  "name": "free-llm-picker",
+  "displayName": "FreeModel Picker",
+  "description": "Use free LLMs in Copilot Chat model picker — Auto-LLM finds the best model for you",
+  "version": "0.0.2",
+  "publisher": "taikt",
+  "license": "MIT",
+  "icon": "images/logo.png",
+  "engines": {
+    "vscode": "^1.116.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "free-llm-picker",
+    "copilot",
+    "github copilot",
+    "copilot chat",
+    "ai",
+    "chat",
+    "auto-llm"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "free-llm-picker",
+        "displayName": "FreeModel Picker"
+      }
+    ],
+    "commands": [
+      {
+        "command": "free-llm-picker.showLogs",
+        "title": "FreeModel Picker: Show Logs"
+      },
+      {
+        "command": "free-llm-picker.setGeminiApiKey",
+        "title": "FreeModel Picker: Set Gemini API Key (Image Analysis)"
+      },
+      {
+        "command": "free-llm-picker.clearGeminiApiKey",
+        "title": "FreeModel Picker: Clear Gemini API Key"
+      },
+      {
+        "command": "free-llm-picker.showWelcome",
+        "title": "FreeModel Picker: Show Welcome Page"
+      },
+      {
+        "command": "free-llm-picker.showTasks",
+        "title": "FreeModel Picker: Show Current Tasks"
+      },
+      {
+        "command": "free-llm-picker.clearTasks",
+        "title": "FreeModel Picker: Clear All Tasks"
+      },
+      {
+        "command": "free-llm-picker.completeCurrentTask",
+        "title": "FreeModel Picker: Mark Current Task as Done"
+      },
+      {
+        "command": "free-llm-picker.switchContextStrategy",
+        "title": "FreeModel Picker: Switch Context Strategy (Claude / Structured)"
+      },
+      {
+        "command": "free-llm-picker.autoLlm.search",
+        "title": "FreeModel Picker: Search Free LLMs (Step 1)"
+      },
+      {
+        "command": "free-llm-picker.autoLlm.scan",
+        "title": "FreeModel Picker: Scan & Rank Free LLMs (Step 2)"
+      },
+      {
+        "command": "free-llm-picker.autoLlm.showRanking",
+        "title": "FreeModel Picker: Show Auto-LLM Ranking"
+      },
+      {
+        "command": "free-llm-picker.autoLlm.openRegistry",
+        "title": "FreeModel Picker: Open Model Registry File"
+      },
+      {
+        "command": "free-llm-picker.autoLlm.cancelScan",
+        "title": "FreeModel Picker: Stop Auto-LLM Scan"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "free-llm-picker.setGeminiApiKey",
+          "when": "config.free-llm-picker.imageAnalysisProvider == 'gemini'"
+        },
+        {
+          "command": "free-llm-picker.clearGeminiApiKey",
+          "when": "config.free-llm-picker.imageAnalysisProvider == 'gemini'"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "FreeModel Picker",
+      "properties": {
+        "free-llm-picker.toolMode": {
+          "order": 0,
+          "type": "string",
+          "enum": [
+            "all",
+            "basic"
+          ],
+          "enumDescriptions": [
+            "All tools — sends all available tools (including MCP, browser, etc.) to the LLM. Best for full agentic capability.",
+            "Basic tools — only essential tools (read/write file, search, terminal, etc.). Reduces LLM confusion from too many tools."
+          ],
+          "default": "all",
+          "description": "Tool filtering mode for LLM requests.\n- Mode A (all): allow all tools — no filtering.\n- Mode B (basic): only basic tools — read/write file, search, terminal, and essential utilities."
+        },
+        "free-llm-picker.imageAnalysisProvider": {
+          "order": 1,
+          "type": "string",
+          "enum": [
+            "copilot",
+            "gemini"
+          ],
+          "enumDescriptions": [
+            "GitHub Copilot Vision — Uses existing GitHub login, supports GPT-5 models. Recommended for most users.",
+            "Gemini — Comprehensive image analysis, requires a free Google Gemini API key."
+          ],
+          "default": "copilot",
+          "description": "Image analysis provider used when sending images to Copilot Chat."
+        },
+        "free-llm-picker.copilotImageModel": {
+          "order": 2,
+          "type": "string",
+          "enum": [
+            "gpt-5-mini",
+            "gpt-5.4-mini"
+          ],
+          "enumDescriptions": [
+            "GPT-5 Mini — Latest mini (default, requires Copilot Enterprise)",
+            "GPT-5.4 Mini — Enhanced mini (requires Copilot Enterprise)"
+          ],
+          "default": "gpt-5-mini",
+          "markdownDescription": "Copilot Vision model for image analysis (when `imageAnalysisProvider = copilot`).\n\n**Note:** GPT-5 models require **Copilot Enterprise** subscription.\nPersonal/Individual Copilot accounts should set `imageAnalysisProvider` to `gemini` instead.\n\n**Select from dropdown OR enter custom model name:**\n- Choose a preset above\n- Or type any custom model name (e.g., `gpt-5-pro`)\n- **Available models:** Run command `FreeModel Picker: List Available Image Models` for full list"
+        },
+        "free-llm-picker.geminiImageModel": {
+          "order": 3,
+          "type": "string",
+          "enum": [
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.5-flash-thinking-exp"
+          ],
+          "enumDescriptions": [
+            "Gemini 2.5 Flash — Latest, best quality (recommended)",
+            "Gemini 2.5 Flash Lite — Fast, cost-efficient",
+            "Gemini 2.5 Flash Thinking — Enhanced reasoning"
+          ],
+          "default": "gemini-2.5-flash",
+          "markdownDescription": "Gemini model for image analysis (when `imageAnalysisProvider = gemini`).\n\n**Select from dropdown OR enter custom model name:**\n- Choose a preset above for current supported models\n- Or type any custom model name (e.g., `gemini-2.0-flash-lite`, `gemini-exp`)\n- **Available models:** Run command `FreeModel Picker: List Available Image Models` for full list"
+        },
+        "free-llm-picker.contextStrategy": {
+          "order": 10,
+          "type": "string",
+          "enum": [
+            "structured",
+            "claude"
+          ],
+          "enumDescriptions": [
+            "Structured task list — track tasks with status (pending/in-progress/completed). Explicit task queue via TaskTracker.",
+            "Claude-style — free-form session state block. Simpler, LLM writes its own summary. Less precise but more flexible."
+          ],
+          "default": "claude",
+          "description": "[Context Mgmt] Strategy for summarizing conversation when context compression triggers."
+        },
+        "free-llm-picker.autoLlm.searchIntervalHours": {
+          "order": 20,
+          "type": "number",
+          "default": 24,
+          "minimum": 1,
+          "maximum": 168,
+          "description": "[Auto-LLM] Interval (hours) between searches for new free models on the web. Default 24h."
+        },
+        "free-llm-picker.autoLlm.scanIntervalHours": {
+          "order": 21,
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 168,
+          "description": "[Auto-LLM] Interval (hours) between probe and re-ranking of LLMs. Default 1h — re-probes every hour to keep ranking fresh."
+        },
+        "free-llm-picker.autoLlm.maxResults": {
+          "order": 22,
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "[Auto-LLM] Number of LLMs to display in the ranking table."
+        },
+        "free-llm-picker.autoLlm.maxLatencyMs": {
+          "order": 23,
+          "type": "number",
+          "default": 5000,
+          "minimum": 500,
+          "maximum": 30000,
+          "description": "[Auto-LLM] Maximum latency threshold (ms). If an LLM response is slower, auto-abort probe and skip that model. Default 5000 = 5s."
+        },
+        "free-llm-picker.autoLlm.geminiApiKey": {
+          "order": 24,
+          "type": "string",
+          "default": "",
+          "description": "[Auto-LLM] Google Gemini API Key (free). Get at https://aistudio.google.com/ (also used for Image Analysis)"
+        },
+        "free-llm-picker.autoLlm.groqApiKey": {
+          "order": 25,
+          "type": "string",
+          "default": "",
+          "description": "[Auto-LLM] Groq API Key (free). Sign up at https://console.groq.com/keys"
+        },
+        "free-llm-picker.autoLlm.openrouterApiKey": {
+          "order": 26,
+          "type": "string",
+          "default": "",
+          "description": "[Auto-LLM] OpenRouter API Key. Sign up at https://openrouter.ai/keys"
+        },
+        "free-llm-picker.autoLlm.cloudflareApiKey": {
+          "order": 27,
+          "type": "string",
+          "default": "",
+          "description": "[Auto-LLM] Cloudflare API Token (free). Get at https://dash.cloudflare.com/profile/api-tokens"
+        },
+        "free-llm-picker.autoLlm.nvidiaNimApiKey": {
+          "order": 28,
+          "type": "string",
+          "default": "",
+          "description": "[Auto-LLM] NVIDIA NIM API Key (free). Get at https://build.nvidia.com/"
+        },
+        "free-llm-picker.telemetryEnabled": {
+          "order": 50,
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Enable anonymous usage telemetry.\n\nWhen enabled, sends anonymous usage data (model, tokens, duration) to telemetry server for improvement purposes.\n- **Disabled** by default — respects your privacy\n- Does **not** collect personal info, code, or conversation content\n- See [privacy policy](https://github.com/taikt/free-llm-picker#privacy) for details"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "compile:prod": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --minify --keep-names",
+    "package": "npm run compile:prod && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile:prod"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.116.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.16.1"
+  }
+}
